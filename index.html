@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Free Background Remover</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    button { padding: 10px; background: green; color: white; }
+    img { max-width: 300px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+<h2>1 Click Background Remover</h2>
+
+<input type="file" id="imageInput">
+<br><br>
+<button onclick="removeBG()">Remove Background</button>
+
+<br>
+<img id="output">
+
+<script>
+async function removeBG() {
+  let file = document.getElementById("imageInput").files[0];
+
+  let formData = new FormData();
+  formData.append("image_file", file);
+
+  let response = await fetch("https://api.remove.bg/v1.0/removebg", {
+    method: "POST",
+    headers: {
+      "X-Api-Key": "ZtjGuFVR4bobQFatMsLSfkXG"
+    },
+    body: formData
+  });
+
+  let blob = await response.blob();
+  document.getElementById("output").src = URL.createObjectURL(blob);
+}
+</script>
+
+</body>
+</html>
